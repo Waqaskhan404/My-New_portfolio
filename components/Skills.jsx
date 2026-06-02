@@ -47,8 +47,14 @@ const categories = [
   },
 ]
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.06 } } }
-const item = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' } } }
+const container = { hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.1 } } }
+const item = {
+  hidden: { opacity: 0, y: 35, scale: 0.75, rotateX: -25, filter: 'blur(4px)' },
+  show: {
+    opacity: 1, y: 0, scale: 1, rotateX: 0, filter: 'blur(0px)',
+    transition: { duration: 0.55, ease: [0.215, 0.61, 0.355, 1] },
+  },
+}
 
 export default function Skills() {
   const isMobile = useIsMobile()
@@ -69,15 +75,20 @@ export default function Skills() {
         {categories.map(({ title, color, skills }) => (
           <div key={title} style={{ marginBottom: '3rem' }}>
             <motion.div
-              initial={{ opacity:0, x:-20 }} whileInView={{ opacity:1, x:0 }}
-              viewport={{ once:true }} transition={{ duration:.5 }}
+              initial={{ opacity:0, x:-30 }} whileInView={{ opacity:1, x:0 }}
+              viewport={{ once:true }} transition={{ duration:.6, ease:[0.215,0.61,0.355,1] }}
               style={{ display:'flex', alignItems:'center', gap:'1rem', marginBottom:'1.4rem' }}
             >
               <span style={{
                 fontFamily: 'var(--font-fira,monospace)', color, fontSize: '0.8rem',
                 fontWeight: 700, whiteSpace: 'nowrap',
               }}>// {title.toLowerCase().replace(/ /g,'_')}</span>
-              <div style={{ flex: 1, height: '1px', background: `linear-gradient(90deg, ${color}44, transparent)` }} />
+              {/* Sweep line — grows from left on scroll */}
+              <motion.div
+                initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }}
+                viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
+                style={{ flex: 1, height: '1px', background: `linear-gradient(90deg, ${color}55, transparent)`, transformOrigin: 'left' }}
+              />
             </motion.div>
 
             <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once:true }}
@@ -85,6 +96,7 @@ export default function Skills() {
                 display: 'grid',
                 gridTemplateColumns: `repeat(auto-fill, minmax(min(${isMobile ? '100px' : '120px'}, 100%), 1fr))`,
                 gap: isMobile ? '0.75rem' : '1rem',
+                perspective: '800px',
               }}>
               {skills.map(({ name, abbr, color: sc, bg, border, level }) => {
                 const sw = 3
@@ -93,7 +105,7 @@ export default function Skills() {
                 const circ = 2 * Math.PI * r
                 return (
                   <motion.div key={name} variants={item}
-                    whileHover={{ y: -6, scale: 1.04 }}
+                    whileHover={{ y: -8, scale: 1.06, rotateY: 5, z: 30 }}
                     style={{
                       background: 'rgba(255,255,255,0.03)',
                       border: '1px solid rgba(255,255,255,0.07)',

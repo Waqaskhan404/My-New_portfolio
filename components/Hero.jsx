@@ -1,9 +1,10 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import { useScramble } from '@/hooks/useScramble'
 import MagneticButton from '@/components/MagneticButton'
+import TechCube3D from '@/components/TechCube3D'
 
 const ROLES = ['React JS Apps.', 'Next JS Websites.', 'Beautiful UIs.', 'Fast Web Apps.', 'Digital Solutions.']
 
@@ -57,10 +58,23 @@ const TECH_BADGES = [
   { text: 'Tailwind',   color: '#06B6D4', style: { bottom: '22%', right: '3%'  }, delay: '3s'   },
 ]
 
+const CODE_SNIPPETS = [
+  { code: "const dev = 'Waqas'",   color: '#00f5ff22', textColor: '#00f5ff70', style: { top: '15%',    left: '1%'  }, delay: '0s',   dur: '14s' },
+  { code: '<NextJS /> ⚡',          color: '#7c3aed22', textColor: '#a78bfa70', style: { top: '62%',    right: '1%' }, delay: '2s',   dur: '17s' },
+  { code: 'await fetch(api)',        color: '#ff6b6b18', textColor: '#ff6b6b60', style: { top: '78%',    left: '1%'  }, delay: '5s',   dur: '12s' },
+  { code: '{ type: "SSR" }',         color: '#f97316 18', textColor: '#f9731660', style: { top: '28%',    right: '1%' }, delay: '3.5s', dur: '16s' },
+  { code: 'useState( 45+ )',         color: '#06B6D422', textColor: '#06B6D465', style: { bottom: '18%', left: '1%'  }, delay: '7s',   dur: '13s' },
+]
+
 export default function Hero() {
   const typed      = useTypewriter()
   const isMobile   = useIsMobile()
   const heroName   = useScramble('Waqas Khan', 1100)
+
+  const isNarrow   = useIsMobile(1200)
+  const { scrollY } = useScroll()
+  const heroY       = useTransform(scrollY, [0, 520], [0, -110])
+  const heroOpacity = useTransform(scrollY, [0, 380], [1, 0])
 
   const orbs = [
     { w: isMobile ? 280 : 600, h: isMobile ? 280 : 600, bg: 'radial-gradient(circle,#00f5ff,transparent)', top: '-10%', left: '-15%', delay: '0s', opacity: 0.1 },
@@ -97,6 +111,33 @@ export default function Hero() {
         }} />
       ))}
 
+      {/* Periodic laser scan line — desktop only */}
+      {!isMobile && (
+        <div style={{
+          position: 'absolute', left: 0, right: 0, height: '2px',
+          background: 'linear-gradient(90deg, transparent 0%, #00f5ff 20%, rgba(0,245,255,0.9) 50%, #00f5ff 80%, transparent 100%)',
+          boxShadow: '0 0 12px #00f5ff, 0 0 30px rgba(0,245,255,0.4)',
+          animation: 'hero-scan 9s ease-in-out infinite',
+          pointerEvents: 'none', zIndex: 0,
+        }} />
+      )}
+
+      {/* Floating code snippets — desktop only */}
+      {!isMobile && CODE_SNIPPETS.map(({ code, textColor, style, delay, dur }) => (
+        <div key={code} style={{
+          position: 'absolute', ...style,
+          fontFamily: 'var(--font-fira, monospace)',
+          fontSize: '0.68rem', color: textColor,
+          fontWeight: 500, pointerEvents: 'none',
+          animation: `code-drift ${dur} ease-in-out infinite ${delay}`,
+          whiteSpace: 'nowrap',
+          zIndex: 0,
+        }}>{code}</div>
+      ))}
+
+      {/* 3D spinning tech cube — wide desktop only */}
+      {!isNarrow && <TechCube3D />}
+
       {/* Floating tech badges — desktop only */}
       {!isMobile && TECH_BADGES.map(({ text, color, style, delay }) => (
         <motion.div
@@ -120,7 +161,7 @@ export default function Hero() {
         >{text}</motion.div>
       ))}
 
-      <div style={{ textAlign: 'center', maxWidth: '950px', width: '100%', position: 'relative', zIndex: 1 }}>
+      <motion.div style={{ y: heroY, opacity: heroOpacity, textAlign: 'center', maxWidth: '950px', width: '100%', position: 'relative', zIndex: 1 }}>
 
         {/* Available badge */}
         <motion.div
@@ -203,7 +244,7 @@ export default function Hero() {
             </a>
           </MagneticButton>
         </motion.div>
-      </div>
+      </motion.div>
 
       {/* Scroll indicator */}
       <motion.div

@@ -10,6 +10,12 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.7, delay, ease: 'easeOut' },
 })
 
+// Ease-out-back: overshoots the target then settles — gives a spring "pop" feel
+function easeOutBack(x) {
+  const c1 = 1.70158, c3 = c1 + 1
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2)
+}
+
 function CountUp({ end, suffix = '+' }) {
   const [count, setCount] = useState(0)
   const ref = useRef(null)
@@ -20,18 +26,22 @@ function CountUp({ end, suffix = '+' }) {
       if (entry.isIntersecting && !started.current) {
         started.current = true
         let startTime = null
-        const duration = 1400
+        const duration = 1600
         const animate = (ts) => {
           if (!startTime) startTime = ts
-          const progress = Math.min((ts - startTime) / duration, 1)
-          setCount(Math.floor(progress * end))
-          if (progress < 1) requestAnimationFrame(animate)
-          else setCount(end)
+          const rawProgress = Math.min((ts - startTime) / duration, 1)
+          const easedProgress = easeOutBack(rawProgress)
+          // Allow brief overshoot then clamp to final value
+          const displayed = rawProgress < 1
+            ? Math.max(0, Math.round(easedProgress * end))
+            : end
+          setCount(displayed)
+          if (rawProgress < 1) requestAnimationFrame(animate)
         }
         requestAnimationFrame(animate)
         observer.disconnect()
       }
-    }, { threshold: 0.6 })
+    }, { threshold: 0.5 })
     if (ref.current) observer.observe(ref.current)
     return () => observer.disconnect()
   }, [end])
@@ -121,8 +131,13 @@ export default function About() {
 
             {/* Stats */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '0.7rem', width: '100%' }}>
-              {stats.map(({ end, suffix, label }) => (
-                <motion.div key={label} whileHover={{ scale: 1.06, y: -4 }}
+              {stats.map(({ end, suffix, label }, i) => (
+                <motion.div key={label}
+                  initial={{ opacity: 0, y: 30, scale: 0.8 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.12, type: 'spring', stiffness: 180, damping: 14 }}
+                  whileHover={{ scale: 1.06, y: -4 }}
                   style={{
                     textAlign: 'center', padding: isMobile ? '0.75rem 0.3rem' : '1rem 0.5rem',
                     background: 'rgba(255,255,255,0.04)',

@@ -1,3 +1,4 @@
+import MouseSpotlight from '@/components/MouseSpotlight'
 import Preloader from '@/components/Preloader'
 import ScrollProgress from '@/components/ScrollProgress'
 import CursorTrail from '@/components/CursorTrail'
@@ -21,6 +22,7 @@ import StructuredData from '@/components/StructuredData'
 export default function Home() {
   return (
     <>
+      <MouseSpotlight />
       <Preloader />
       <ScrollProgress />
       <CursorTrail />

@@ -180,8 +180,10 @@ function ProjectCard({ project, isMobile }) {
   )
 }
 
-function TiltCard({ children, isMobile }) {
+function TiltCard({ children, isMobile, accent = '#00f5ff' }) {
   const ref = useRef(null)
+  const glareRef = useRef(null)
+  const borderRef = useRef(null)
 
   const onMove = (e) => {
     if (isMobile) return
@@ -190,19 +192,62 @@ function TiltCard({ children, isMobile }) {
     const rect = el.getBoundingClientRect()
     const x = e.clientX - rect.left
     const y = e.clientY - rect.top
-    const rx = ((y - rect.height / 2) / rect.height) * -10
-    const ry = ((x - rect.width / 2) / rect.width) * 10
-    el.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`
+    const rx = ((y - rect.height / 2) / rect.height) * -15
+    const ry = ((x - rect.width / 2) / rect.width) * 15
+    // Dynamic shadow shifts direction with tilt — simulates real light
+    const sx = ry * 1.5
+    const sy = rx * -1.5
+    el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.05)`
+    el.style.filter = `drop-shadow(${sx}px ${sy}px 25px ${accent}40)`
+    if (glareRef.current) {
+      const gx = (x / rect.width) * 100
+      const gy = (y / rect.height) * 100
+      glareRef.current.style.background = `radial-gradient(circle at ${gx}% ${gy}%, rgba(255,255,255,0.14) 0%, transparent 60%)`
+      glareRef.current.style.opacity = '1'
+    }
+  }
+
+  const onEnter = () => {
+    if (isMobile) return
+    if (borderRef.current) borderRef.current.style.opacity = '1'
   }
 
   const onLeave = () => {
-    if (ref.current) ref.current.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)'
+    const el = ref.current
+    if (el) { el.style.transform = 'perspective(900px) rotateX(0) rotateY(0) scale(1)'; el.style.filter = 'none' }
+    if (glareRef.current) glareRef.current.style.opacity = '0'
+    if (borderRef.current) borderRef.current.style.opacity = '0'
   }
 
   return (
-    <div ref={ref} onMouseMove={onMove} onMouseLeave={onLeave}
-      style={{ transition: 'transform .3s ease', transformStyle: 'preserve-3d', height: '100%' }}>
-      {children}
+    <div ref={ref} onMouseMove={onMove} onMouseEnter={onEnter} onMouseLeave={onLeave}
+      style={{ transition: 'transform 0.25s ease, filter 0.25s ease', transformStyle: 'preserve-3d', height: '100%', position: 'relative' }}>
+      {/* Neon border bloom on hover */}
+      {!isMobile && (
+        <div ref={borderRef} style={{
+          position: 'absolute', inset: '-2px',
+          borderRadius: '20px',
+          background: `linear-gradient(135deg, ${accent}80, #7c3aed80, ${accent}80)`,
+          opacity: 0,
+          transition: 'opacity 0.35s ease',
+          pointerEvents: 'none',
+          zIndex: 0,
+          animation: 'neon-breathe 2s ease infinite',
+        }} />
+      )}
+      <div style={{ position: 'relative', zIndex: 1, height: '100%' }}>
+        {children}
+      </div>
+      {!isMobile && (
+        <div ref={glareRef} style={{
+          position: 'absolute', inset: 0,
+          borderRadius: '18px',
+          opacity: 0,
+          transition: 'opacity 0.15s ease',
+          pointerEvents: 'none',
+          zIndex: 12,
+        }} />
+      )}
     </div>
   )
 }
@@ -227,13 +272,13 @@ export default function Projects() {
         }}>
           {projects.map((project, i) => (
             <motion.div key={project.title}
-              initial={{ opacity:0, y:40 }}
-              whileInView={{ opacity:1, y:0 }}
-              viewport={{ once:true }}
-              transition={{ duration:.6, delay: isMobile ? 0 : i * 0.08, ease:'easeOut' }}
-              style={{ height: '100%' }}
+              initial={{ opacity:0, y:80, rotateX:-12, scale:0.93 }}
+              whileInView={{ opacity:1, y:0, rotateX:0, scale:1 }}
+              viewport={{ once:true, margin:'-80px' }}
+              transition={{ duration:0.75, delay: isMobile ? 0 : i * 0.1, ease:[0.215,0.61,0.355,1] }}
+              style={{ height: '100%', perspective: '1000px' }}
             >
-              <TiltCard isMobile={isMobile}>
+              <TiltCard isMobile={isMobile} accent={project.accent}>
                 <ProjectCard project={project} isMobile={isMobile} />
               </TiltCard>
             </motion.div>
