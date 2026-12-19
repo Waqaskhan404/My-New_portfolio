@@ -13,21 +13,21 @@ export default function Marquee() {
   return (
     <div style={{
       overflow: 'hidden',
-      borderTop: '1px solid rgba(255,255,255,0.05)',
-      borderBottom: '1px solid rgba(255,255,255,0.05)',
-      background: 'rgba(0,245,255,0.015)',
+      borderTop: '1px solid rgba(15,23,42,0.07)',
+      borderBottom: '1px solid rgba(15,23,42,0.07)',
+      background: 'rgba(79,70,229,0.035)',
       padding: '0.9rem 0',
       position: 'relative', zIndex: 1,
     }}>
       {/* Fade edges */}
       <div style={{
         position: 'absolute', left: 0, top: 0, bottom: 0, width: '100px',
-        background: 'linear-gradient(90deg, #0a0a0f, transparent)',
+        background: 'linear-gradient(90deg, #f3f4fb, transparent)',
         zIndex: 2, pointerEvents: 'none',
       }} />
       <div style={{
         position: 'absolute', right: 0, top: 0, bottom: 0, width: '100px',
-        background: 'linear-gradient(-90deg, #0a0a0f, transparent)',
+        background: 'linear-gradient(-90deg, #f3f4fb, transparent)',
         zIndex: 2, pointerEvents: 'none',
       }} />
 
@@ -42,12 +42,12 @@ export default function Marquee() {
             display: 'inline-flex', alignItems: 'center',
             fontFamily: 'var(--font-fira, monospace)',
             fontSize: '0.78rem',
-            color: '#8892a4',
+            color: '#475569',
             whiteSpace: 'nowrap',
             padding: '0 2rem',
           }}>
             {item}
-            <span style={{ color: 'rgba(0,245,255,0.2)', marginLeft: '2rem' }}>◆</span>
+            <span style={{ color: 'rgba(79,70,229,0.35)', marginLeft: '2rem' }}>◆</span>
           </span>
         ))}
       </div>

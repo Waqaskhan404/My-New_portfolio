@@ -5,10 +5,10 @@ import { useIsMobile } from '@/hooks/useIsMobile'
 const categories = [
   {
     title: 'Core',
-    color: '#00f5ff',
+    color: '#4f46e5',
     skills: [
       { name: 'React JS',    abbr: 'Re',  color: '#61DAFB', bg: 'rgba(97,218,251,0.12)',  border: 'rgba(97,218,251,0.25)',  level: 95 },
-      { name: 'Next JS',     abbr: 'N↗',  color: '#ffffff', bg: 'rgba(255,255,255,0.08)', border: 'rgba(255,255,255,0.2)',  level: 92 },
+      { name: 'Next JS',     abbr: 'N↗',  color: '#0f172a', bg: 'rgba(15,23,42,0.06)', border: 'rgba(15,23,42,0.15)',  level: 92 },
       { name: 'JavaScript',  abbr: 'JS',  color: '#F7DF1E', bg: 'rgba(247,223,30,0.12)',  border: 'rgba(247,223,30,0.25)',  level: 93 },
       { name: 'HTML5',       abbr: 'H5',  color: '#E34F26', bg: 'rgba(227,79,38,0.12)',   border: 'rgba(227,79,38,0.25)',   level: 98 },
       { name: 'CSS3',        abbr: 'C3',  color: '#1572B6', bg: 'rgba(21,114,182,0.12)',  border: 'rgba(21,114,182,0.25)',  level: 95 },
@@ -32,13 +32,13 @@ const categories = [
     skills: [
       { name: 'Chart JS',   abbr: 'CJ',  color: '#FF6384', bg: 'rgba(255,99,132,0.12)',  border: 'rgba(255,99,132,0.25)',  level: 80 },
       { name: 'Redux Form', abbr: 'RF',  color: '#764ABC', bg: 'rgba(118,74,188,0.12)',  border: 'rgba(118,74,188,0.25)',  level: 78 },
-      { name: 'JWT Auth',   abbr: 'JWT', color: '#00f5ff', bg: 'rgba(0,245,255,0.08)',   border: 'rgba(0,245,255,0.2)',    level: 86 },
+      { name: 'JWT Auth',   abbr: 'JWT', color: '#4f46e5', bg: 'rgba(79,70,229,0.08)',   border: 'rgba(79,70,229,0.2)',    level: 86 },
       { name: 'Git',        abbr: 'GIT', color: '#F05032', bg: 'rgba(240,80,50,0.12)',   border: 'rgba(240,80,50,0.25)',   level: 88 },
     ],
   },
   {
     title: 'Forms & Validation',
-    color: '#a78bfa',
+    color: '#7c3aed',
     skills: [
       { name: 'React Hook Form', abbr: 'RHF', color: '#EC5990', bg: 'rgba(236,89,144,0.12)', border: 'rgba(236,89,144,0.25)', level: 88 },
       { name: 'Yup',             abbr: 'YUP', color: '#f59e0b', bg: 'rgba(245,158,11,0.12)', border: 'rgba(245,158,11,0.25)', level: 84 },
@@ -62,7 +62,7 @@ export default function Skills() {
   return (
     <section id="skills" style={{
       position: 'relative', zIndex: 1, padding: '6rem 2rem',
-      background: 'linear-gradient(180deg,transparent,rgba(0,245,255,.02),transparent)',
+      background: 'linear-gradient(180deg,transparent,rgba(79,70,229,.02),transparent)',
     }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         <motion.div initial={{ opacity:0,y:40 }} whileInView={{ opacity:1,y:0 }} viewport={{ once:true }}
@@ -107,16 +107,17 @@ export default function Skills() {
                   <motion.div key={name} variants={item}
                     whileHover={{ y: -8, scale: 1.06, rotateY: 5, z: 30 }}
                     style={{
-                      background: 'rgba(255,255,255,0.03)',
-                      border: '1px solid rgba(255,255,255,0.07)',
+                      background: '#ffffff',
+                      border: '1px solid rgba(15,23,42,0.08)',
                       borderRadius: '14px',
                       padding: isMobile ? '1rem 0.5rem 1rem' : '1.4rem 0.8rem 1.2rem',
                       textAlign: 'center', cursor: 'default',
                       transition: 'border-color .3s, box-shadow .3s',
                       position: 'relative', overflow: 'hidden',
+                      boxShadow: '0 1px 2px rgba(16,24,40,0.04)',
                     }}
-                    onMouseEnter={e => { e.currentTarget.style.borderColor = sc; e.currentTarget.style.boxShadow = `0 10px 28px ${sc}28` }}
-                    onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,.07)'; e.currentTarget.style.boxShadow = 'none' }}
+                    onMouseEnter={e => { e.currentTarget.style.borderColor = sc; e.currentTarget.style.boxShadow = `0 10px 24px ${sc}22` }}
+                    onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(15,23,42,0.08)'; e.currentTarget.style.boxShadow = '0 1px 2px rgba(16,24,40,0.04)' }}
                   >
                     {/* Proficiency % badge */}
                     <span style={{
@@ -129,7 +130,7 @@ export default function Skills() {
                     <div style={{ position: 'relative', width: sz, height: sz, margin: '0 auto 0.6rem' }}>
                       <svg width={sz} height={sz} style={{ position: 'absolute', top: 0, left: 0 }}>
                         <g transform={`rotate(-90 ${sz / 2} ${sz / 2})`}>
-                          <circle cx={sz / 2} cy={sz / 2} r={r} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={sw} />
+                          <circle cx={sz / 2} cy={sz / 2} r={r} fill="none" stroke="rgba(15,23,42,0.1)" strokeWidth={sw} />
                           <motion.circle
                             cx={sz / 2} cy={sz / 2} r={r}
                             fill="none" stroke={sc} strokeWidth={sw} strokeLinecap="round"
@@ -159,7 +160,7 @@ export default function Skills() {
 
                     <span style={{
                       fontSize: isMobile ? '0.68rem' : '0.76rem',
-                      fontWeight: 600, color: 'rgba(255,255,255,0.82)',
+                      fontWeight: 600, color: '#334155',
                       display: 'block', lineHeight: 1.3,
                     }}>{name}</span>
                   </motion.div>

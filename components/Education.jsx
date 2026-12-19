@@ -34,35 +34,36 @@ export default function Education() {
             transition={{ duration:.7 }}>
             <h3 style={{
               fontFamily: 'var(--font-fira,monospace)', fontSize: '0.88rem',
-              marginBottom: '1.5rem', color: '#00f5ff', letterSpacing: '0.05em',
+              marginBottom: '1.5rem', color: '#4f46e5', letterSpacing: '0.05em',
             }}>// education</h3>
 
             <div style={{
-              background: 'rgba(255,255,255,0.04)',
-              border: '1px solid rgba(255,255,255,0.08)',
+              background: '#ffffff',
+              border: '1px solid rgba(15,23,42,0.08)',
               borderRadius: '18px', overflow: 'hidden',
               transition: 'border-color .3s, box-shadow .3s',
+              boxShadow: '0 1px 2px rgba(16,24,40,0.05)',
             }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(0,245,255,.25)'; e.currentTarget.style.boxShadow = '0 15px 40px rgba(0,0,0,.25), 0 0 25px rgba(0,245,255,.1)' }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,.08)'; e.currentTarget.style.boxShadow = 'none' }}
+              onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(79,70,229,.3)'; e.currentTarget.style.boxShadow = '0 18px 44px rgba(16,24,40,.12)' }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(15,23,42,.08)'; e.currentTarget.style.boxShadow = '0 1px 2px rgba(16,24,40,0.05)' }}
             >
               <div style={{
                 padding: '1.3rem 1.4rem',
-                background: 'linear-gradient(135deg, rgba(0,245,255,0.08), rgba(124,58,237,0.08))',
-                borderBottom: '1px solid rgba(255,255,255,0.06)',
+                background: 'linear-gradient(135deg, rgba(79,70,229,0.08), rgba(124,58,237,0.08))',
+                borderBottom: '1px solid rgba(15,23,42,0.07)',
                 display: 'flex', alignItems: 'center', gap: '1rem',
               }}>
                 <div style={{
                   width: '50px', height: '50px', borderRadius: '14px', flexShrink: 0,
-                  background: 'linear-gradient(135deg,rgba(0,245,255,.18),rgba(124,58,237,.18))',
-                  border: '1px solid rgba(0,245,255,.2)',
+                  background: 'linear-gradient(135deg,rgba(79,70,229,.18),rgba(124,58,237,.18))',
+                  border: '1px solid rgba(79,70,229,.2)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem',
                 }}>🎓</div>
                 <div>
-                  <div style={{ fontFamily: 'var(--font-fira,monospace)', fontSize: '0.7rem', color: '#00f5ff', marginBottom: '0.2rem' }}>
+                  <div style={{ fontFamily: 'var(--font-fira,monospace)', fontSize: '0.7rem', color: '#4f46e5', marginBottom: '0.2rem' }}>
                     Sep 2017 – Sep 2021
                   </div>
-                  <div style={{ fontFamily: 'var(--font-orbitron,sans-serif)', fontSize: isMobile ? '0.82rem' : '0.9rem', fontWeight: 700 }}>
+                  <div style={{ fontFamily: 'var(--font-orbitron,sans-serif)', fontSize: isMobile ? '0.82rem' : '0.9rem', fontWeight: 700, color: '#0f172a' }}>
                     Bachelor&apos;s in Software Engineering
                   </div>
                 </div>
@@ -71,7 +72,7 @@ export default function Education() {
                 <div style={{ color: '#7c3aed', fontSize: '0.88rem', fontWeight: 600, marginBottom: '0.3rem' }}>
                   Comsats University Islamabad
                 </div>
-                <div style={{ color: '#8892a4', fontSize: '0.78rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <div style={{ color: '#64748b', fontSize: '0.78rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   📍 Islamabad, Pakistan
                 </div>
               </div>
@@ -96,9 +97,10 @@ export default function Education() {
                   style={{
                     display: 'flex', alignItems: 'center', gap: '0.85rem',
                     padding: isMobile ? '0.75rem 1rem' : '0.85rem 1.1rem',
-                    background: 'rgba(255,255,255,0.03)',
-                    border: '1px solid rgba(255,255,255,0.07)',
+                    background: '#ffffff',
+                    border: '1px solid rgba(15,23,42,0.08)',
                     borderRadius: '12px', transition: 'all .3s', cursor: 'default',
+                    boxShadow: '0 1px 2px rgba(16,24,40,0.04)',
                   }}
                   onMouseEnter={e => {
                     e.currentTarget.style.borderColor = 'rgba(124,58,237,.35)'
@@ -106,8 +108,8 @@ export default function Education() {
                     e.currentTarget.style.transform = isMobile ? 'none' : 'translateX(6px)'
                   }}
                   onMouseLeave={e => {
-                    e.currentTarget.style.borderColor = 'rgba(255,255,255,.07)'
-                    e.currentTarget.style.background = 'rgba(255,255,255,.03)'
+                    e.currentTarget.style.borderColor = 'rgba(15,23,42,.08)'
+                    e.currentTarget.style.background = '#ffffff'
                     e.currentTarget.style.transform = 'translateX(0)'
                   }}
                 >
@@ -116,12 +118,12 @@ export default function Education() {
                     background: 'rgba(124,58,237,.15)', border: '1px solid rgba(124,58,237,.3)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontFamily: 'var(--font-fira,monospace)', fontSize: '0.68rem',
-                    fontWeight: 700, color: '#a78bfa',
+                    fontWeight: 700, color: '#7c3aed',
                   }}>{String(i + 1).padStart(2, '0')}</div>
 
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ color: '#e2e8f0', fontSize: isMobile ? '0.8rem' : '0.86rem', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{cert.name}</div>
-                    <div style={{ color: '#8892a4', fontSize: '0.72rem', marginTop: '0.1rem' }}>{cert.issuer}</div>
+                    <div style={{ color: '#0f172a', fontSize: isMobile ? '0.8rem' : '0.86rem', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{cert.name}</div>
+                    <div style={{ color: '#64748b', fontSize: '0.72rem', marginTop: '0.1rem' }}>{cert.issuer}</div>
                   </div>
 
                   <div style={{

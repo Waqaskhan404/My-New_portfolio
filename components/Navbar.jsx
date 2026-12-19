@@ -43,7 +43,7 @@ export default function Navbar() {
   }, [open])
 
   const navBg = scrolled || open
-    ? 'rgba(10,10,15,0.96)'
+    ? 'rgba(255,255,255,0.88)'
     : 'transparent'
 
   return (
@@ -55,7 +55,7 @@ export default function Navbar() {
           backdropFilter: scrolled || open ? 'blur(24px)' : 'none',
           WebkitBackdropFilter: scrolled || open ? 'blur(24px)' : 'none',
           background: navBg,
-          borderBottom: scrolled && !open ? '1px solid rgba(0,245,255,0.1)' : 'none',
+          borderBottom: scrolled && !open ? '1px solid rgba(79,70,229,0.1)' : 'none',
           transition: 'background 0.35s ease, border-color 0.35s ease, padding 0.35s ease',
           padding: scrolled ? '0.7rem 1.5rem' : '1.15rem 1.5rem',
         }}
@@ -73,10 +73,10 @@ export default function Navbar() {
             style={{
               fontFamily: 'var(--font-orbitron, sans-serif)',
               fontSize: '1.5rem', fontWeight: 900,
-              background: 'linear-gradient(135deg, #00f5ff, #7c3aed)',
+              background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
               WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
               backgroundClip: 'text', textDecoration: 'none', flexShrink: 0,
-              filter: 'drop-shadow(0 0 10px rgba(0,245,255,0.3))',
+              filter: 'drop-shadow(0 0 10px rgba(79,70,229,0.3))',
             }}
           >
             WK
@@ -95,10 +95,10 @@ export default function Navbar() {
                         layoutId="nav-pill"
                         style={{
                           position: 'absolute', inset: 0,
-                          background: 'rgba(0,245,255,0.08)',
+                          background: 'rgba(79,70,229,0.08)',
                           borderRadius: '8px',
-                          border: '1px solid rgba(0,245,255,0.18)',
-                          boxShadow: '0 0 16px rgba(0,245,255,0.08)',
+                          border: '1px solid rgba(79,70,229,0.18)',
+                          boxShadow: '0 0 16px rgba(79,70,229,0.08)',
                         }}
                         transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                       />
@@ -119,9 +119,9 @@ export default function Navbar() {
                 display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
                 padding: '0.5rem 1.1rem',
                 borderRadius: '8px',
-                border: '1px solid rgba(0,245,255,0.35)',
-                background: 'rgba(0,245,255,0.05)',
-                color: '#00f5ff',
+                border: '1px solid rgba(79,70,229,0.35)',
+                background: 'rgba(79,70,229,0.05)',
+                color: '#4f46e5',
                 textDecoration: 'none',
                 fontFamily: 'var(--font-fira, monospace)',
                 fontSize: '0.78rem',
@@ -131,11 +131,11 @@ export default function Navbar() {
                 flexShrink: 0,
               }}
               onMouseEnter={e => {
-                e.currentTarget.style.background = 'rgba(0,245,255,0.12)'
-                e.currentTarget.style.boxShadow = '0 0 20px rgba(0,245,255,0.2)'
+                e.currentTarget.style.background = 'rgba(79,70,229,0.12)'
+                e.currentTarget.style.boxShadow = '0 0 20px rgba(79,70,229,0.2)'
               }}
               onMouseLeave={e => {
-                e.currentTarget.style.background = 'rgba(0,245,255,0.05)'
+                e.currentTarget.style.background = 'rgba(79,70,229,0.05)'
                 e.currentTarget.style.boxShadow = 'none'
               }}
             >
@@ -172,10 +172,10 @@ export default function Navbar() {
                   transition={{ duration: 0.22, ease: 'easeInOut' }}
                   style={{
                     width: '24px', height: '2px', display: 'block',
-                    background: open ? '#00f5ff' : '#8892a4',
+                    background: open ? '#4f46e5' : '#64748b',
                     transformOrigin: 'center', borderRadius: '2px',
                     transition: 'background 0.25s',
-                    boxShadow: open ? '0 0 8px rgba(0,245,255,0.6)' : 'none',
+                    boxShadow: open ? '0 0 8px rgba(79,70,229,0.6)' : 'none',
                   }}
                 />
               ))}
@@ -195,7 +195,7 @@ export default function Navbar() {
             transition={{ duration: 0.55, ease: [0.4, 0, 0.2, 1] }}
             style={{
               position: 'fixed', inset: 0, zIndex: 999,
-              background: 'rgba(10,10,15,0.98)',
+              background: 'rgba(255,255,255,0.98)',
               display: 'flex', flexDirection: 'column',
               justifyContent: 'center', padding: '2rem 2.5rem',
               overflow: 'hidden',
@@ -204,7 +204,7 @@ export default function Navbar() {
             {/* Ambient dot grid */}
             <div style={{
               position: 'absolute', inset: 0, pointerEvents: 'none',
-              backgroundImage: 'radial-gradient(circle, rgba(0,245,255,0.045) 1px, transparent 1px)',
+              backgroundImage: 'radial-gradient(circle, rgba(79,70,229,0.08) 1px, transparent 1px)',
               backgroundSize: '40px 40px',
             }} />
 
@@ -212,7 +212,7 @@ export default function Navbar() {
             <div style={{
               position: 'absolute', top: '15%', right: '-5%',
               width: 280, height: 280,
-              background: 'radial-gradient(circle, rgba(0,245,255,0.055) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(79,70,229,0.055) 0%, transparent 70%)',
               borderRadius: '50%', pointerEvents: 'none',
             }} />
             <div style={{
@@ -238,7 +238,7 @@ export default function Navbar() {
                     style={{
                       display: 'flex', alignItems: 'center', gap: '1.25rem',
                       padding: '0.95rem 0',
-                      borderBottom: '1px solid rgba(255,255,255,0.06)',
+                      borderBottom: '1px solid rgba(15,23,42,0.08)',
                       textDecoration: 'none',
                       position: 'relative', overflow: 'hidden',
                     }}
@@ -251,9 +251,9 @@ export default function Navbar() {
                           position: 'absolute', left: -10, top: '50%',
                           transform: 'translateY(-50%)',
                           width: 3, height: '60%',
-                          background: 'linear-gradient(180deg, #00f5ff, #7c3aed)',
+                          background: 'linear-gradient(180deg, #4f46e5, #7c3aed)',
                           borderRadius: '2px',
-                          boxShadow: '0 0 10px rgba(0,245,255,0.6)',
+                          boxShadow: '0 0 10px rgba(79,70,229,0.6)',
                         }}
                         transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                       />
@@ -262,7 +262,7 @@ export default function Navbar() {
                     <span style={{
                       fontFamily: 'var(--font-fira, monospace)',
                       fontSize: '0.7rem',
-                      color: isActive ? '#00f5ff' : 'rgba(0,245,255,0.28)',
+                      color: isActive ? '#4f46e5' : 'rgba(79,70,229,0.28)',
                       minWidth: '20px', transition: 'color 0.2s',
                     }}>{num}</span>
 
@@ -270,10 +270,10 @@ export default function Navbar() {
                       fontFamily: 'var(--font-orbitron, sans-serif)',
                       fontSize: 'clamp(1.7rem, 8vw, 2.4rem)',
                       fontWeight: 700,
-                      color: isActive ? '#00f5ff' : '#d1d8e4',
+                      color: isActive ? '#4f46e5' : '#334155',
                       letterSpacing: '0.03em',
                       transition: 'color 0.2s',
-                      textShadow: isActive ? '0 0 20px rgba(0,245,255,0.3)' : 'none',
+                      textShadow: 'none',
                     }}>{label}</span>
 
                     {isActive && (
@@ -283,8 +283,8 @@ export default function Navbar() {
                         style={{
                           marginLeft: 'auto', flexShrink: 0,
                           width: 8, height: 8, borderRadius: '50%',
-                          background: '#00f5ff',
-                          boxShadow: '0 0 14px #00f5ff',
+                          background: '#4f46e5',
+                          boxShadow: '0 0 14px #4f46e5',
                         }}
                       />
                     )}
@@ -305,9 +305,9 @@ export default function Navbar() {
                 display: 'inline-flex', alignItems: 'center', gap: '0.6rem',
                 padding: '0.85rem 1.6rem',
                 borderRadius: '12px',
-                border: '1px solid rgba(0,245,255,0.3)',
-                background: 'rgba(0,245,255,0.06)',
-                color: '#00f5ff',
+                border: '1px solid rgba(79,70,229,0.3)',
+                background: 'rgba(79,70,229,0.06)',
+                color: '#4f46e5',
                 textDecoration: 'none',
                 fontFamily: 'var(--font-fira, monospace)',
                 fontSize: '0.88rem',
@@ -333,7 +333,7 @@ export default function Navbar() {
               style={{
                 position: 'absolute', bottom: '2rem', left: '2.5rem',
                 fontFamily: 'var(--font-fira, monospace)',
-                fontSize: '0.68rem', color: '#8892a4', margin: 0,
+                fontSize: '0.68rem', color: '#64748b', margin: 0,
               }}
             >
               waqas-khan-dev.vercel.app
@@ -358,7 +358,7 @@ function DesktopLink({ href, label, num, isActive }) {
         padding: '0.45rem 0.9rem',
         fontFamily: 'var(--font-inter, sans-serif)',
         fontSize: '0.86rem', fontWeight: 500,
-        color: isActive ? '#00f5ff' : hovered ? '#e2e8f0' : '#8892a4',
+        color: isActive ? '#4f46e5' : hovered ? '#0f172a' : '#64748b',
         textDecoration: 'none',
         letterSpacing: '0.01em',
         transition: 'color 0.22s',
@@ -367,7 +367,7 @@ function DesktopLink({ href, label, num, isActive }) {
       <span style={{
         fontFamily: 'var(--font-fira, monospace)',
         fontSize: '0.6rem',
-        color: isActive ? '#00f5ff' : hovered ? 'rgba(0,245,255,0.5)' : 'rgba(0,245,255,0.25)',
+        color: isActive ? '#4f46e5' : hovered ? 'rgba(79,70,229,0.5)' : 'rgba(79,70,229,0.25)',
         transition: 'color 0.22s',
         lineHeight: 1,
       }}>{num}</span>

@@ -5,8 +5,8 @@ import { useIsMobile } from '@/hooks/useIsMobile'
 
 const projects = [
   {
-    icon: '🌿', accent: '#00f5ff',
-    iconBg: 'rgba(0,245,255,.12)', iconBorder: 'rgba(0,245,255,.25)',
+    icon: '🌿', accent: '#4f46e5',
+    iconBg: 'rgba(79,70,229,.12)', iconBorder: 'rgba(79,70,229,.25)',
     title: 'Star Bloom Landscaping',
     sub: 'Plant Import & Export — UAE',
     desc: 'High-performance website for a UAE-based plant business using Next.js SSR for fast load times, improved SEO, and managed full deployment on Hostinger including domain configuration.',
@@ -74,9 +74,9 @@ function LiveLink({ url, accent }) {
         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
         padding: '0.6rem 1rem',
         borderRadius: '10px',
-        border: `1px solid ${hovered ? accent : 'rgba(255,255,255,0.1)'}`,
-        background: hovered ? `${accent}18` : 'rgba(255,255,255,0.03)',
-        color: hovered ? accent : '#8892a4',
+        border: `1px solid ${hovered ? accent : 'rgba(15,23,42,0.12)'}`,
+        background: hovered ? `${accent}14` : '#ffffff',
+        color: hovered ? accent : '#475569',
         textDecoration: 'none',
         fontFamily: 'var(--font-fira, monospace)',
         fontSize: '0.78rem',
@@ -114,21 +114,22 @@ function ProjectCard({ project, isMobile }) {
 
   return (
     <div style={{
-      background: 'rgba(255,255,255,0.04)',
-      border: '1px solid rgba(255,255,255,0.08)',
+      background: '#ffffff',
+      border: '1px solid rgba(15,23,42,0.08)',
       borderRadius: '18px', overflow: 'hidden',
       height: '100%', transition: 'border-color .4s, box-shadow .4s',
       display: 'flex', flexDirection: 'column',
       position: 'relative',
+      boxShadow: '0 1px 2px rgba(16,24,40,0.05)',
     }}
       onMouseEnter={e => {
         e.currentTarget.style.borderColor = accent
-        e.currentTarget.style.boxShadow = `0 20px 50px rgba(0,0,0,.4), 0 0 30px ${accent}28`
+        e.currentTarget.style.boxShadow = `0 18px 44px rgba(16,24,40,.14), 0 0 0 1px ${accent}22`
         triggerScan()
       }}
       onMouseLeave={e => {
-        e.currentTarget.style.borderColor = 'rgba(255,255,255,.08)'
-        e.currentTarget.style.boxShadow = 'none'
+        e.currentTarget.style.borderColor = 'rgba(15,23,42,.08)'
+        e.currentTarget.style.boxShadow = '0 1px 2px rgba(16,24,40,0.05)'
       }}
     >
       {/* Diagonal scan shimmer on hover */}
@@ -156,21 +157,21 @@ function ProjectCard({ project, isMobile }) {
         <a href={url} target="_blank" rel="noreferrer"
           style={{
             width: '34px', height: '34px', borderRadius: '8px',
-            background: 'rgba(255,255,255,.04)', border: '1px solid rgba(255,255,255,.08)',
+            background: '#ffffff', border: '1px solid rgba(15,23,42,.1)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            color: '#8892a4', textDecoration: 'none', fontSize: '1rem',
+            color: '#475569', textDecoration: 'none', fontSize: '1rem',
             transition: 'all .3s', fontWeight: 700,
           }}
-          onMouseEnter={e => { e.currentTarget.style.background = accent; e.currentTarget.style.color = '#0a0a0f'; e.currentTarget.style.borderColor = accent }}
-          onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,.04)'; e.currentTarget.style.color = '#8892a4'; e.currentTarget.style.borderColor = 'rgba(255,255,255,.08)' }}
+          onMouseEnter={e => { e.currentTarget.style.background = accent; e.currentTarget.style.color = '#ffffff'; e.currentTarget.style.borderColor = accent }}
+          onMouseLeave={e => { e.currentTarget.style.background = '#ffffff'; e.currentTarget.style.color = '#475569'; e.currentTarget.style.borderColor = 'rgba(15,23,42,.1)' }}
         >↗</a>
       </div>
 
       {/* Card body */}
       <div style={{ padding: '0 1.5rem 1.5rem', flex: 1, display: 'flex', flexDirection: 'column' }}>
-        <div style={{ fontFamily: 'var(--font-orbitron,sans-serif)', fontSize: isMobile ? '0.88rem' : '1rem', fontWeight: 700, marginBottom: '0.2rem' }}>{title}</div>
+        <div style={{ fontFamily: 'var(--font-orbitron,sans-serif)', fontSize: isMobile ? '0.88rem' : '1rem', fontWeight: 700, marginBottom: '0.2rem', color: '#0f172a' }}>{title}</div>
         <div style={{ fontFamily: 'var(--font-fira,monospace)', fontSize: '0.75rem', color: accent, marginBottom: '0.7rem' }}>{sub}</div>
-        <p style={{ color: '#8892a4', fontSize: '0.86rem', lineHeight: 1.75, marginBottom: '1rem', flex: 1 }}>{desc}</p>
+        <p style={{ color: '#475569', fontSize: '0.86rem', lineHeight: 1.75, marginBottom: '1rem', flex: 1 }}>{desc}</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginBottom: '1.1rem' }}>
           {tags.map(t => <span key={t} className={purple ? 'tag-p' : 'tag'}>{t}</span>)}
         </div>
@@ -180,7 +181,7 @@ function ProjectCard({ project, isMobile }) {
   )
 }
 
-function TiltCard({ children, isMobile, accent = '#00f5ff' }) {
+function TiltCard({ children, isMobile, accent = '#4f46e5' }) {
   const ref = useRef(null)
   const glareRef = useRef(null)
   const borderRef = useRef(null)

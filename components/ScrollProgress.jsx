@@ -18,8 +18,8 @@ export default function ScrollProgress() {
       position: 'fixed', top: 0, left: 0,
       zIndex: 9999, pointerEvents: 'none',
       height: '2px', width: `${pct}%`,
-      background: 'linear-gradient(90deg, #00f5ff, #7c3aed, #ff6b6b)',
-      boxShadow: '0 0 10px rgba(0,245,255,0.8), 0 0 25px rgba(0,245,255,0.35)',
+      background: 'linear-gradient(90deg, #4f46e5, #7c3aed, #ec4899)',
+      boxShadow: '0 0 10px rgba(79,70,229,0.6), 0 0 25px rgba(79,70,229,0.3)',
       transition: 'width 0.08s linear',
     }} />
   )

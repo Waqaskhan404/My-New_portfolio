@@ -1,12 +1,34 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import { useScramble } from '@/hooks/useScramble'
 import MagneticButton from '@/components/MagneticButton'
-import TechCube3D from '@/components/TechCube3D'
 
 const ROLES = ['React JS Apps.', 'Next JS Websites.', 'Beautiful UIs.', 'Fast Web Apps.', 'Digital Solutions.']
+
+const INTRO = "Hi there! I'm Waqas Khan, a Front-End Developer based in Islamabad with over two years of experience. I build fast, responsive, and beautiful web applications using React and Next.js. Thanks for visiting my portfolio — let's create something amazing together!"
+
+// Pick the nicest-sounding male English voice available on the device.
+// Ranks modern "Natural"/neural voices first, then known good male voices.
+function pickMaleVoice(voices) {
+  const en = voices.filter(v => /^en(-|_)/i.test(v.lang))
+  const pool = en.length ? en : voices
+  const score = (v) => {
+    const n = v.name.toLowerCase()
+    let s = 0
+    if (/natural|neural/.test(n)) s += 100          // Microsoft/Edge neural voices
+    if (/online/.test(n)) s += 40
+    if (/google/.test(n)) s += 35                   // Google voices (nice on Chrome)
+    if (/\b(guy|ryan|christopher|eric|brandon|davis|tony|jason|aaron|liam|william|roger)\b/.test(n)) s += 60
+    if (/\b(daniel|david|mark|alex|george|james|fred|arthur|rishi|ravi)\b/.test(n)) s += 30
+    if (/male/.test(n) && !/female/.test(n)) s += 25
+    if (/uk|gb|british/.test(n) || /en-gb/i.test(v.lang)) s += 8
+    if (/female|zira|susan|hazel|linda|catherine|aria|jenny|sonia/.test(n)) s -= 80
+    return s
+  }
+  return [...pool].sort((a, b) => score(b) - score(a))[0]
+}
 
 function useTypewriter() {
   const [text, setText] = useState('')
@@ -46,214 +68,345 @@ function useTypewriter() {
 }
 
 const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 40 },
+  initial: { opacity: 0, y: 30 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, delay, ease: 'easeOut' },
+  transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
 })
 
-const TECH_BADGES = [
-  { text: 'React.js',   color: '#61DAFB', style: { top: '22%',    left: '4%'   }, delay: '0s'   },
-  { text: 'Next.js',    color: '#ffffff', style: { top: '38%',    right: '4%'  }, delay: '1s'   },
-  { text: 'TypeScript', color: '#3178C6', style: { bottom: '32%', left: '3%'   }, delay: '2s'   },
-  { text: 'Tailwind',   color: '#06B6D4', style: { bottom: '22%', right: '3%'  }, delay: '3s'   },
-]
+/* ── Avatar that introduces himself ── */
+function IntroAvatar({ isMobile }) {
+  const [active, setActive]   = useState(false) // bubble visible
+  const [typed, setTyped]     = useState('')
+  const typeRef = useRef(null)
+  const utterRef = useRef(null)
 
-const CODE_SNIPPETS = [
-  { code: "const dev = 'Waqas'",   color: '#00f5ff22', textColor: '#00f5ff70', style: { top: '15%',    left: '1%'  }, delay: '0s',   dur: '14s' },
-  { code: '<NextJS /> ⚡',          color: '#7c3aed22', textColor: '#a78bfa70', style: { top: '62%',    right: '1%' }, delay: '2s',   dur: '17s' },
-  { code: 'await fetch(api)',        color: '#ff6b6b18', textColor: '#ff6b6b60', style: { top: '78%',    left: '1%'  }, delay: '5s',   dur: '12s' },
-  { code: '{ type: "SSR" }',         color: '#f97316 18', textColor: '#f9731660', style: { top: '28%',    right: '1%' }, delay: '3.5s', dur: '16s' },
-  { code: 'useState( 45+ )',         color: '#06B6D422', textColor: '#06B6D465', style: { bottom: '18%', left: '1%'  }, delay: '7s',   dur: '13s' },
-]
+  // Cleanup on unmount: stop any speech + timers
+  useEffect(() => {
+    return () => {
+      clearInterval(typeRef.current)
+      if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel()
+    }
+  }, [])
+
+  const stop = () => {
+    clearInterval(typeRef.current)
+    if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel()
+    setActive(false)
+    setTyped('')
+  }
+
+  const introduce = () => {
+    if (active) { stop(); return }
+    setActive(true)
+    setTyped('')
+
+    // Type the intro out, char by char
+    let i = 0
+    clearInterval(typeRef.current)
+    typeRef.current = setInterval(() => {
+      i += 1
+      setTyped(INTRO.slice(0, i))
+      if (i >= INTRO.length) clearInterval(typeRef.current)
+    }, 28)
+
+    // Speak it aloud with the best available male voice (best-effort)
+    speak(INTRO)
+  }
+
+  // Speaks text; waits for voices to load if the browser hasn't populated them yet
+  const speak = (text) => {
+    try {
+      const synth = window.speechSynthesis
+      if (!synth) return
+      synth.cancel()
+      const go = () => {
+        const u = new SpeechSynthesisUtterance(text)
+        const v = pickMaleVoice(synth.getVoices())
+        if (v) { u.voice = v; u.lang = v.lang }
+        else u.lang = 'en-US'
+        u.rate = 0.97    // natural, unhurried pace
+        u.pitch = 0.95   // warm masculine tone
+        u.volume = 1
+        u.onend = () => { utterRef.current = null }
+        utterRef.current = u
+        synth.speak(u)
+      }
+      if (synth.getVoices().length) go()
+      else synth.addEventListener('voiceschanged', go, { once: true })
+    } catch { /* speech unsupported — typed bubble still shows */ }
+  }
+
+  const size = isMobile ? 180 : 256
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.1rem', position: 'relative' }}>
+
+      {/* Avatar + floating speech bubble (bubble is absolute so it never grows the hero) */}
+      <div style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
+
+      <div style={{
+        position: 'absolute', zIndex: 6, pointerEvents: 'none',
+        width: isMobile ? '240px' : '280px',
+        ...(isMobile
+          ? { top: 'calc(100% + 14px)', left: '50%', transform: 'translateX(-50%)' }
+          : { right: 'calc(100% + 18px)', top: '50%', transform: 'translateY(-50%)' }),
+      }}>
+      <AnimatePresence>
+        {active && (
+          <motion.div
+            initial={{ opacity: 0, y: 14, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.95 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              position: 'relative',
+              background: '#ffffff',
+              border: '1px solid rgba(79,70,229,0.18)',
+              borderRadius: '16px',
+              padding: '0.85rem 1rem',
+              boxShadow: '0 16px 40px rgba(16,24,40,0.16)',
+              fontSize: isMobile ? '0.78rem' : '0.82rem',
+              lineHeight: 1.55,
+              color: '#334155',
+              textAlign: 'left',
+            }}
+          >
+            <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#4f46e5', fontFamily: 'var(--font-fira, monospace)', display: 'block', marginBottom: '0.3rem' }}>
+              Waqas says:
+            </span>
+            {typed}
+            <span style={{ color: '#4f46e5', animation: 'pulseDot 1s ease infinite' }}>▍</span>
+            {/* tail — points to the avatar (right edge on desktop, top on mobile) */}
+            <span style={{
+              position: 'absolute',
+              width: '13px', height: '13px', background: '#ffffff',
+              ...(isMobile
+                ? { top: '-6px', left: '50%', transform: 'translateX(-50%) rotate(45deg)', borderLeft: '1px solid rgba(79,70,229,0.18)', borderTop: '1px solid rgba(79,70,229,0.18)' }
+                : { right: '-6px', top: '50%', transform: 'translateY(-50%) rotate(45deg)', borderTop: '1px solid rgba(79,70,229,0.18)', borderRight: '1px solid rgba(79,70,229,0.18)' }),
+            }} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+      </div>
+
+      {/* Avatar */}
+      <motion.div
+        animate={active ? { y: [0, -6, 0] } : { y: 0 }}
+        transition={active ? { duration: 1.1, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.3 }}
+        style={{ position: 'relative', width: size, height: size }}
+      >
+        {/* Rotating gradient ring */}
+        <div style={{
+          position: 'absolute', inset: '-6px', borderRadius: '50%',
+          background: 'conic-gradient(from 0deg, #4f46e5, #7c3aed, #ec4899, #4f46e5)',
+          animation: 'spin-slow 6s linear infinite',
+          padding: '6px',
+          WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 6px))',
+          mask: 'radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 6px))',
+        }} />
+
+        {/* Avatar face */}
+        <div style={{
+          position: 'absolute', inset: 0, borderRadius: '50%',
+          background: 'linear-gradient(145deg, #eef0ff, #f7f8ff)',
+          border: '1px solid rgba(15,23,42,0.06)',
+          overflow: 'hidden',
+        }}>
+          <img
+            src="/avatar.png"
+            alt="Waqas Khan"
+            draggable={false}
+            style={{
+              width: '100%', height: '100%',
+              objectFit: 'cover', objectPosition: 'center top',
+              display: 'block', userSelect: 'none',
+            }}
+          />
+        </div>
+
+        {/* Waving hand badge */}
+        <div style={{
+          position: 'absolute', bottom: isMobile ? '2px' : '8px', right: isMobile ? '2px' : '8px',
+          width: isMobile ? '36px' : '46px', height: isMobile ? '36px' : '46px',
+          borderRadius: '50%', background: '#ffffff',
+          border: '1px solid rgba(15,23,42,0.08)',
+          boxShadow: '0 6px 16px rgba(16,24,40,0.14)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          fontSize: isMobile ? '1.1rem' : '1.4rem',
+        }}>
+          <span style={{
+            display: 'inline-block', transformOrigin: '70% 70%',
+            animation: active ? 'hero-wave 0.6s ease-in-out infinite' : 'none',
+          }}>👋</span>
+        </div>
+
+        {/* Online status dot */}
+        <div style={{
+          position: 'absolute', top: isMobile ? '6px' : '14px', right: isMobile ? '6px' : '14px',
+          width: '13px', height: '13px', borderRadius: '50%',
+          background: '#22c55e', border: '2.5px solid #ffffff',
+          boxShadow: '0 0 8px rgba(34,197,94,0.6)',
+        }} />
+      </motion.div>
+      </div>
+
+      {/* Introduce button */}
+      <button
+        onClick={introduce}
+        style={{
+          display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
+          padding: '0.7rem 1.5rem', borderRadius: '50px',
+          border: 'none', cursor: 'pointer', fontFamily: 'inherit',
+          fontWeight: 700, fontSize: isMobile ? '0.85rem' : '0.9rem',
+          color: active ? '#4f46e5' : '#ffffff',
+          background: active ? 'rgba(79,70,229,0.1)' : 'linear-gradient(135deg, #4f46e5, #7c3aed)',
+          boxShadow: active ? 'none' : '0 8px 22px rgba(79,70,229,0.3)',
+          transition: 'transform .2s, box-shadow .2s, background .3s, color .3s',
+        }}
+        onMouseEnter={e => { if (!active) { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 28px rgba(79,70,229,0.42)' } }}
+        onMouseLeave={e => { e.currentTarget.style.transform = 'none'; if (!active) e.currentTarget.style.boxShadow = '0 8px 22px rgba(79,70,229,0.3)' }}
+      >
+        {active ? '◼ Stop' : '👋 Introduce Me'}
+      </button>
+    </div>
+  )
+}
 
 export default function Hero() {
-  const typed      = useTypewriter()
-  const isMobile   = useIsMobile()
-  const heroName   = useScramble('Waqas Khan', 1100)
+  const typed    = useTypewriter()
+  const isMobile = useIsMobile()
+  const heroName = useScramble('Waqas Khan', 1100)
 
-  const isNarrow   = useIsMobile(1200)
   const { scrollY } = useScroll()
-  const heroY       = useTransform(scrollY, [0, 520], [0, -110])
-  const heroOpacity = useTransform(scrollY, [0, 380], [1, 0])
+  const heroY       = useTransform(scrollY, [0, 520], [0, -70])
+  const heroOpacity = useTransform(scrollY, [0, 420], [1, 0])
 
-  const orbs = [
-    { w: isMobile ? 280 : 600, h: isMobile ? 280 : 600, bg: 'radial-gradient(circle,#00f5ff,transparent)', top: '-10%', left: '-15%', delay: '0s', opacity: 0.1 },
-    { w: isMobile ? 220 : 450, h: isMobile ? 220 : 450, bg: 'radial-gradient(circle,#7c3aed,transparent)', top: '35%', right: '-12%', delay: '2s', opacity: 0.12 },
-    { w: isMobile ? 150 : 300, h: isMobile ? 150 : 300, bg: 'radial-gradient(circle,#ff6b6b,transparent)', bottom: '8%', left: '40%', delay: '4s', opacity: 0.1 },
-  ]
+  const alignLeft = !isMobile
 
   return (
     <section id="hero" style={{
       minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
-      position: 'relative', zIndex: 1, padding: isMobile ? '3.5rem 1.2rem 2.5rem' : '0 2rem',
+      position: 'relative', zIndex: 1,
+      padding: isMobile ? '5rem 1.2rem 3rem' : '0 2rem',
       overflow: 'hidden',
     }}>
-      {/* Aurora rotating conic gradient — desktop only */}
-      {!isMobile && (
-        <div style={{
-          position: 'absolute', top: '50%', left: '50%',
-          width: '140%', height: '140%',
-          transform: 'translate(-50%, -50%)',
-          background: 'conic-gradient(from 0deg at 50% 50%, rgba(0,245,255,0.05) 0deg, transparent 50deg, rgba(124,58,237,0.04) 120deg, transparent 170deg, rgba(255,107,107,0.03) 240deg, transparent 290deg, transparent 360deg)',
-          animation: 'spin-slow 30s linear infinite',
-          pointerEvents: 'none',
-        }} />
-      )}
-
-      {/* Floating orbs */}
-      {orbs.map((o, i) => (
-        <div key={i} style={{
-          position: 'absolute', borderRadius: '50%', filter: 'blur(70px)', opacity: o.opacity,
-          width: o.w, height: o.h, background: o.bg,
-          top: o.top, left: o.left, right: o.right, bottom: o.bottom,
-          animation: `float ${7 + i * 2}s ease-in-out infinite ${o.delay}`,
-          pointerEvents: 'none',
-        }} />
-      ))}
-
-      {/* Periodic laser scan line — desktop only */}
-      {!isMobile && (
-        <div style={{
-          position: 'absolute', left: 0, right: 0, height: '2px',
-          background: 'linear-gradient(90deg, transparent 0%, #00f5ff 20%, rgba(0,245,255,0.9) 50%, #00f5ff 80%, transparent 100%)',
-          boxShadow: '0 0 12px #00f5ff, 0 0 30px rgba(0,245,255,0.4)',
-          animation: 'hero-scan 9s ease-in-out infinite',
-          pointerEvents: 'none', zIndex: 0,
-        }} />
-      )}
-
-      {/* Floating code snippets — desktop only */}
-      {!isMobile && CODE_SNIPPETS.map(({ code, textColor, style, delay, dur }) => (
-        <div key={code} style={{
-          position: 'absolute', ...style,
-          fontFamily: 'var(--font-fira, monospace)',
-          fontSize: '0.68rem', color: textColor,
-          fontWeight: 500, pointerEvents: 'none',
-          animation: `code-drift ${dur} ease-in-out infinite ${delay}`,
-          whiteSpace: 'nowrap',
-          zIndex: 0,
-        }}>{code}</div>
-      ))}
-
-      {/* 3D spinning tech cube — wide desktop only */}
-      {!isNarrow && <TechCube3D />}
-
-      {/* Floating tech badges — desktop only */}
-      {!isMobile && TECH_BADGES.map(({ text, color, style, delay }) => (
+      <motion.div
+        style={{ y: heroY, opacity: heroOpacity, width: '100%', maxWidth: isMobile ? '760px' : '1050px', position: 'relative', zIndex: 1 }}
+      >
+        {/* Frosted glass hero panel */}
         <motion.div
-          key={text}
-          initial={{ opacity: 0, scale: 0.7 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: parseFloat(delay) * 0.4 + 1.2 }}
+          initial={{ opacity: 0, y: 40, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           style={{
-            position: 'absolute', ...style,
-            padding: '5px 13px', borderRadius: '20px',
-            background: `${color}10`,
-            border: `1px solid ${color}30`,
-            color, fontSize: '0.7rem',
-            fontFamily: 'var(--font-fira, monospace)',
-            fontWeight: 600, pointerEvents: 'none',
-            animation: `float ${9 + parseFloat(delay)}s ease-in-out infinite ${delay}`,
-            backdropFilter: 'blur(8px)',
-            boxShadow: `0 0 18px ${color}18`,
-            whiteSpace: 'nowrap', zIndex: 0,
-          }}
-        >{text}</motion.div>
-      ))}
-
-      <motion.div style={{ y: heroY, opacity: heroOpacity, textAlign: 'center', maxWidth: '950px', width: '100%', position: 'relative', zIndex: 1 }}>
-
-        {/* Available badge */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          style={{
-            display: 'inline-flex', alignItems: 'center', gap: '8px',
-            padding: '6px 16px', borderRadius: '50px',
-            border: '1px solid rgba(34,197,94,0.35)',
-            background: 'rgba(34,197,94,0.08)',
-            backdropFilter: 'blur(10px)',
-            marginBottom: isMobile ? '0.75rem' : '1.5rem',
-            fontSize: isMobile ? '0.72rem' : '0.82rem',
-            color: '#4ade80',
-            fontFamily: 'var(--font-fira, monospace)',
+            background: '#ffffff',
+            border: '1px solid rgba(15,23,42,0.08)',
+            borderRadius: isMobile ? '24px' : '32px',
+            padding: isMobile ? '2.2rem 1.5rem' : '3.2rem 3rem',
+            boxShadow: '0 1px 2px rgba(16,24,40,0.05), 0 30px 70px rgba(16,24,40,0.1)',
+            position: 'relative', overflow: 'visible',
+            display: 'grid',
+            gridTemplateColumns: isMobile ? '1fr' : '1.15fr 0.85fr',
+            gap: isMobile ? '2rem' : '2.5rem',
+            alignItems: 'center',
           }}
         >
-          <span style={{
-            width: '7px', height: '7px', borderRadius: '50%',
-            background: '#22c55e', display: 'block',
-            animation: 'blink-dot 1.5s ease infinite',
+          {/* top gradient hairline */}
+          <div style={{
+            position: 'absolute', top: 0, left: 0, right: 0, height: '2px',
+            background: 'linear-gradient(90deg, transparent, #4f46e5, #7c3aed, #6366f1, transparent)',
           }} />
-          Available for new opportunities
-        </motion.div>
 
-        <motion.p {...fadeUp(0.2)} style={{
-          fontFamily: 'var(--font-fira, monospace)', color: '#00f5ff',
-          fontSize: isMobile ? '0.9rem' : '1.1rem', marginBottom: '0.8rem',
-        }}>&lt; Hello, World! /&gt;</motion.p>
+          {/* ── Left: text ── */}
+          <div style={{ textAlign: alignLeft ? 'left' : 'center', order: isMobile ? 2 : 1 }}>
+            {/* Available badge */}
+            <motion.div {...fadeUp(0.15)} style={{
+              display: 'inline-flex', alignItems: 'center', gap: '8px',
+              padding: '6px 16px', borderRadius: '50px',
+              border: '1px solid rgba(34,197,94,0.35)',
+              background: 'rgba(34,197,94,0.1)',
+              marginBottom: '1.3rem',
+              fontSize: isMobile ? '0.72rem' : '0.82rem',
+              color: '#15803d',
+              fontFamily: 'var(--font-fira, monospace)',
+            }}>
+              <span style={{
+                width: '7px', height: '7px', borderRadius: '50%',
+                background: '#22c55e', display: 'block',
+                animation: 'blink-dot 1.5s ease infinite',
+              }} />
+              Available for new opportunities
+            </motion.div>
 
-        {/* Scramble name */}
-        <motion.h1 {...fadeUp(0.4)} style={{
-          fontFamily: 'var(--font-orbitron, sans-serif)',
-          fontSize: 'clamp(2.4rem,8vw,6.5rem)', fontWeight: 900,
-          lineHeight: 1.05, marginBottom: '1rem',
-        }}>
-          <span className="gradient-text" style={{ display: 'block' }}>{heroName}</span>
-        </motion.h1>
+            <motion.p {...fadeUp(0.25)} style={{
+              fontFamily: 'var(--font-fira, monospace)', color: '#4f46e5',
+              fontSize: isMobile ? '0.9rem' : '1.05rem', marginBottom: '0.6rem',
+            }}>&lt; Hello, World! /&gt;</motion.p>
 
-        <motion.div {...fadeUp(0.6)} style={{
-          fontSize: 'clamp(0.95rem,3vw,1.7rem)', color: '#8892a4',
-          marginBottom: '1.2rem', fontFamily: 'var(--font-fira, monospace)',
-        }}>
-          I build &nbsp;
-          <span style={{ color: '#00f5ff', fontWeight: 600 }}>{typed}</span>
-          <span style={{ color: '#00f5ff', opacity: 0.7, animation: 'pulseDot 1s ease infinite' }}>|</span>
-        </motion.div>
+            <motion.h1 {...fadeUp(0.4)} style={{
+              fontFamily: 'var(--font-orbitron, sans-serif)',
+              fontSize: 'clamp(2.2rem,7vw,4.6rem)', fontWeight: 900,
+              lineHeight: 1.05, marginBottom: '0.9rem',
+            }}>
+              <span className="gradient-text" style={{ display: 'block' }}>{heroName}</span>
+            </motion.h1>
 
-        <motion.p {...fadeUp(0.8)} style={{
-          fontSize: isMobile ? '0.92rem' : '1.05rem', color: '#8892a4',
-          maxWidth: '580px', margin: '0 auto 2rem', lineHeight: 1.9,
-        }}>
-          A driven Front-End Developer with 2+ years of expertise in modern web technologies —
-          crafting responsive, performant, and visually stunning digital experiences.
-        </motion.p>
+            <motion.div {...fadeUp(0.55)} style={{
+              fontSize: 'clamp(0.95rem,3vw,1.4rem)', color: '#475569',
+              marginBottom: '1.2rem', fontFamily: 'var(--font-fira, monospace)',
+            }}>
+              I build&nbsp;
+              <span style={{ color: '#4f46e5', fontWeight: 600 }}>{typed}</span>
+              <span style={{ color: '#4f46e5', opacity: 0.7, animation: 'pulseDot 1s ease infinite' }}>|</span>
+            </motion.div>
 
-        {/* CTA buttons with magnetic effect on desktop */}
-        <motion.div {...fadeUp(1.0)} style={{
-          display: 'flex', gap: '1rem', justifyContent: 'center',
-          flexDirection: isMobile ? 'column' : 'row',
-          alignItems: isMobile ? 'stretch' : 'center',
-          width: isMobile ? 'min(100%, 320px)' : 'auto',
-          margin: isMobile ? '0 auto' : undefined,
-        }}>
-          <MagneticButton>
-            <a href="#projects" className="btn-p">View My Work</a>
-          </MagneticButton>
-          <MagneticButton>
-            <a href="#contact" className="btn-s">Hire Me</a>
-          </MagneticButton>
-          <MagneticButton>
-            <a href="/Waqas_Khan_Resume.pdf" download="Waqas_Khan_Resume.pdf" className="btn-r">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              Download CV
-            </a>
-          </MagneticButton>
+            <motion.p {...fadeUp(0.7)} style={{
+              fontSize: isMobile ? '0.92rem' : '1.02rem', color: '#64748b',
+              maxWidth: '520px', margin: alignLeft ? '0 0 2rem' : '0 auto 2rem', lineHeight: 1.85,
+            }}>
+              A driven Front-End Developer with 2+ years of expertise in modern web technologies —
+              crafting responsive, performant, and visually stunning digital experiences.
+            </motion.p>
+
+            {/* CTA buttons */}
+            <motion.div {...fadeUp(0.85)} style={{
+              display: 'flex', gap: '1rem',
+              justifyContent: alignLeft ? 'flex-start' : 'center',
+              flexDirection: isMobile ? 'column' : 'row',
+              alignItems: isMobile ? 'stretch' : 'center',
+              width: isMobile ? 'min(100%, 320px)' : 'auto',
+              margin: isMobile ? '0 auto' : undefined,
+              flexWrap: 'wrap',
+            }}>
+              <MagneticButton>
+                <a href="#projects" className="btn-p">View My Work</a>
+              </MagneticButton>
+              <MagneticButton>
+                <a href="#contact" className="btn-s">Hire Me</a>
+              </MagneticButton>
+            </motion.div>
+          </div>
+
+          {/* ── Right: avatar ── */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            style={{ order: isMobile ? 1 : 2, display: 'flex', justifyContent: 'center' }}
+          >
+            <IntroAvatar isMobile={isMobile} />
+          </motion.div>
         </motion.div>
       </motion.div>
 
       {/* Scroll indicator */}
       <motion.div
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4 }}
         style={{ position: 'absolute', bottom: '2rem', left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
         {[0,1,2].map(i => (
           <span key={i} style={{
-            display: 'block', width: '16px', height: '16px',
-            borderRight: '2px solid #00f5ff', borderBottom: '2px solid #00f5ff',
+            display: 'block', width: '14px', height: '14px',
+            borderRight: '2px solid #4f46e5', borderBottom: '2px solid #4f46e5',
             transform: 'rotate(45deg)',
             animation: `scrollArrow 1.5s ease infinite ${i * 0.2}s`,
           }} />

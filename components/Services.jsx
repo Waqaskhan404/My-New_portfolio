@@ -9,10 +9,10 @@ const services = [
     title: 'Web App Development',
     desc: 'Blazing-fast, scalable apps with React.js and Next.js — clean architecture, reusable components, and production-ready code delivered on time.',
     tags: ['React.js', 'Next.js', 'TypeScript'],
-    color: '#00f5ff',
-    gradient: 'linear-gradient(135deg, rgba(0,245,255,0.08), rgba(0,245,255,0.02))',
-    border: 'rgba(0,245,255,0.18)',
-    glow: 'rgba(0,245,255,0.2)',
+    color: '#4f46e5',
+    gradient: 'linear-gradient(135deg, rgba(79,70,229,0.07), rgba(79,70,229,0.015))',
+    border: 'rgba(79,70,229,0.18)',
+    glow: 'rgba(79,70,229,0.2)',
     back: {
       headline: 'Why React + Next.js?',
       points: [
@@ -115,11 +115,11 @@ function FlipCard({ children, back, color, gradient, isMobile }) {
         backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden',
         transition: t,
         transform: flipped ? 'rotateY(0deg)' : 'rotateY(-180deg)',
-        background: `linear-gradient(135deg, rgba(10,10,20,0.98), ${color}10)`,
-        border: `1px solid ${color}55`,
+        background: `linear-gradient(135deg, #ffffff, ${color}0c)`,
+        border: `1px solid ${color}40`,
         padding: '2rem',
         display: 'flex', flexDirection: 'column', justifyContent: 'center',
-        boxShadow: `0 25px 60px rgba(0,0,0,0.5), 0 0 50px ${color}18`,
+        boxShadow: `0 18px 44px rgba(16,24,40,0.12), 0 0 0 1px ${color}10`,
       }}>
         <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3px', background: `linear-gradient(90deg, transparent, ${color}, transparent)` }} />
         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '1px', background: `linear-gradient(90deg, transparent, ${color}55, transparent)` }} />
@@ -132,7 +132,7 @@ function FlipCard({ children, back, color, gradient, isMobile }) {
 
         <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.8rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
           {back.points.map((p, pi) => (
-            <li key={p} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.7rem', color: '#a0aec0', fontSize: '0.9rem', lineHeight: 1.6 }}>
+            <li key={p} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.7rem', color: '#475569', fontSize: '0.9rem', lineHeight: 1.6 }}>
               <span style={{
                 width: '20px', height: '20px', borderRadius: '50%', flexShrink: 0,
                 background: `${color}18`, border: `1px solid ${color}40`,
@@ -178,11 +178,11 @@ export default function Services() {
           <h2 className="section-title">My <span>Services</span></h2>
           <div className="section-line" />
           <p style={{
-            color: '#8892a4', maxWidth: '520px', margin: '1.2rem auto 0',
+            color: '#475569', maxWidth: '520px', margin: '1.2rem auto 0',
             fontSize: isMobile ? '0.9rem' : '1rem', lineHeight: 1.8,
           }}>
             End-to-end frontend solutions — from idea to deployed product.
-            {!isMobile && <span style={{ color: '#00f5ff88', fontSize: '0.9rem' }}> Hover to flip.</span>}
+            {!isMobile && <span style={{ color: '#4f46e588', fontSize: '0.9rem' }}> Hover to flip.</span>}
           </p>
         </motion.div>
 
@@ -261,12 +261,12 @@ export default function Services() {
                   <h3 style={{
                     fontFamily: 'var(--font-orbitron, sans-serif)',
                     fontSize: isMobile ? '0.92rem' : '1.05rem', fontWeight: 700,
-                    color: '#fff', marginBottom: '0.75rem', letterSpacing: '0.02em',
+                    color: '#0f172a', marginBottom: '0.75rem', letterSpacing: '0.02em',
                   }}>{title}</h3>
 
                   {/* Description — clamped to 3 lines so it never pushes tags out */}
                   <p style={{
-                    color: '#8892a4', fontSize: isMobile ? '0.85rem' : '0.9rem',
+                    color: '#475569', fontSize: isMobile ? '0.85rem' : '0.9rem',
                     lineHeight: 1.8, marginBottom: '1.3rem',
                     display: '-webkit-box', WebkitLineClamp: 3,
                     WebkitBoxOrient: 'vertical', overflow: 'hidden',
@@ -300,8 +300,8 @@ export default function Services() {
           initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }} transition={{ duration: 0.7 }}
           style={{
-            background: 'linear-gradient(135deg, rgba(0,245,255,0.06), rgba(124,58,237,0.06))',
-            border: '1px solid rgba(0,245,255,0.15)',
+            background: 'linear-gradient(135deg, rgba(79,70,229,0.06), rgba(124,58,237,0.06))',
+            border: '1px solid rgba(79,70,229,0.15)',
             borderRadius: '24px',
             padding: isMobile ? '1.8rem 1.4rem' : '2.4rem 3rem',
             display: 'flex', flexDirection: isMobile ? 'column' : 'row',
@@ -310,26 +310,26 @@ export default function Services() {
             position: 'relative', overflow: 'hidden',
           }}
         >
-          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: 'linear-gradient(90deg,transparent,#00f5ff,#7c3aed,transparent)' }} />
+          <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '2px', background: 'linear-gradient(90deg,transparent,#4f46e5,#7c3aed,transparent)' }} />
           <div>
             <div style={{
               fontFamily: 'var(--font-orbitron, sans-serif)',
-              fontSize: isMobile ? '1rem' : '1.3rem', fontWeight: 700, color: '#fff', marginBottom: '0.4rem',
+              fontSize: isMobile ? '1rem' : '1.3rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.4rem',
             }}>Have a project in mind?</div>
-            <div style={{ color: '#8892a4', fontSize: isMobile ? '0.85rem' : '0.95rem' }}>
+            <div style={{ color: '#475569', fontSize: isMobile ? '0.85rem' : '0.95rem' }}>
               Let&apos;s turn your idea into a fast, beautiful web experience.
             </div>
           </div>
           <a href="#contact" style={{
             padding: '1rem 2.4rem',
-            background: 'linear-gradient(135deg, #00f5ff, #7c3aed)',
-            color: '#0a0a0f', borderRadius: '50px', fontWeight: 700,
+            background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
+            color: '#ffffff', borderRadius: '50px', fontWeight: 700,
             fontSize: '0.92rem', textDecoration: 'none', whiteSpace: 'nowrap',
             flexShrink: 0, transition: 'transform 0.25s, box-shadow 0.25s',
-            display: 'inline-block', boxShadow: '0 0 30px rgba(0,245,255,0.25)',
+            display: 'inline-block', boxShadow: '0 8px 22px rgba(79,70,229,0.28)',
           }}
-            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px) scale(1.03)'; e.currentTarget.style.boxShadow = '0 16px 40px rgba(0,245,255,0.4)' }}
-            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0) scale(1)'; e.currentTarget.style.boxShadow = '0 0 30px rgba(0,245,255,0.25)' }}
+            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px) scale(1.03)'; e.currentTarget.style.boxShadow = '0 16px 38px rgba(79,70,229,0.42)' }}
+            onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0) scale(1)'; e.currentTarget.style.boxShadow = '0 8px 22px rgba(79,70,229,0.28)' }}
           >
             Let&apos;s Work Together →
           </a>

@@ -8,7 +8,7 @@ const FORMSPREE_ID = 'xeedjbdn'
 const contactInfo = [
   {
     icon: '✉️', label: 'Email', value: 'waqas.khan.40004@gmail.com',
-    href: 'mailto:waqas.khan.40004@gmail.com', color: '#00f5ff',
+    href: 'mailto:waqas.khan.40004@gmail.com', color: '#4f46e5',
   },
   {
     icon: '📞', label: 'Phone', value: '+92 304 5454166',
@@ -33,10 +33,10 @@ const stats = [
 const inputStyle = (isMobile) => ({
   width: '100%',
   padding: isMobile ? '0.85rem 1.1rem' : '0.95rem 1.4rem',
-  background: 'rgba(255,255,255,0.04)',
-  border: '1px solid rgba(255,255,255,0.08)',
+  background: '#f8fafc',
+  border: '1px solid rgba(15,23,42,0.12)',
   borderRadius: '12px',
-  color: '#fff',
+  color: '#0f172a',
   fontSize: isMobile ? '0.88rem' : '0.95rem',
   outline: 'none',
   transition: 'all .3s',
@@ -129,11 +129,11 @@ export default function Contact() {
               fontFamily: 'var(--font-orbitron,sans-serif)',
               fontSize: isMobile ? '1.3rem' : '1.8rem',
               marginBottom: '0.8rem', lineHeight: 1.2,
-              background: 'linear-gradient(135deg,#00f5ff,#7c3aed)',
+              background: 'linear-gradient(135deg,#4f46e5,#7c3aed)',
               WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
             }}>Let&apos;s Build<br/>Something Great</h3>
 
-            <p style={{ color: '#8892a4', lineHeight: 1.85, marginBottom: '1.8rem', fontSize: isMobile ? '0.9rem' : '0.98rem' }}>
+            <p style={{ color: '#475569', lineHeight: 1.85, marginBottom: '1.8rem', fontSize: isMobile ? '0.9rem' : '0.98rem' }}>
               Open to new opportunities and collaborations. Whether you have a project in mind or just want to say hi — my inbox is always open!
             </p>
 
@@ -145,21 +145,21 @@ export default function Contact() {
               {stats.map(({ value, label }) => (
                 <div key={label} style={{
                   textAlign: 'center', padding: '0.85rem 0.5rem',
-                  background: 'rgba(255,255,255,0.03)',
-                  border: '1px solid rgba(255,255,255,0.07)',
+                  background: '#ffffff',
+                  border: '1px solid rgba(15,23,42,0.08)',
                   borderRadius: '14px',
                   transition: 'all .3s',
                 }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = '#00f5ff44'; e.currentTarget.style.boxShadow = '0 0 20px rgba(0,245,255,0.1)' }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,.07)'; e.currentTarget.style.boxShadow = 'none' }}
+                  onMouseEnter={e => { e.currentTarget.style.borderColor = '#4f46e544'; e.currentTarget.style.boxShadow = '0 0 20px rgba(79,70,229,0.1)' }}
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(15,23,42,0.08)'; e.currentTarget.style.boxShadow = 'none' }}
                 >
                   <div style={{
                     fontFamily: 'var(--font-orbitron,sans-serif)',
                     fontSize: isMobile ? '1rem' : '1.2rem', fontWeight: 900,
-                    background: 'linear-gradient(135deg,#00f5ff,#7c3aed)',
+                    background: 'linear-gradient(135deg,#4f46e5,#7c3aed)',
                     WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
                   }}>{value}</div>
-                  <div style={{ fontSize: '0.62rem', color: '#8892a4', marginTop: '0.2rem', fontFamily: 'var(--font-fira,monospace)' }}>{label}</div>
+                  <div style={{ fontSize: '0.62rem', color: '#475569', marginTop: '0.2rem', fontFamily: 'var(--font-fira,monospace)' }}>{label}</div>
                 </div>
               ))}
             </div>
@@ -178,19 +178,19 @@ export default function Contact() {
                       transition: 'box-shadow 0.3s',
                     }}>{icon}</div>
                     <div style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: '0.7rem', color: '#8892a4', marginBottom: '0.1rem', fontFamily: 'var(--font-fira,monospace)' }}>{label}</div>
-                      <div style={{ fontSize: isMobile ? '0.82rem' : '0.9rem', color: '#e2e8f0', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{value}</div>
+                      <div style={{ fontSize: '0.7rem', color: '#475569', marginBottom: '0.1rem', fontFamily: 'var(--font-fira,monospace)' }}>{label}</div>
+                      <div style={{ fontSize: isMobile ? '0.82rem' : '0.9rem', color: '#0f172a', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{value}</div>
                     </div>
                     {href && (
-                      <div style={{ marginLeft: 'auto', flexShrink: 0, color: '#8892a4', fontSize: '0.7rem', transition: 'color 0.3s' }}>↗</div>
+                      <div style={{ marginLeft: 'auto', flexShrink: 0, color: '#475569', fontSize: '0.7rem', transition: 'color 0.3s' }}>↗</div>
                     )}
                   </>
                 )
                 const sharedStyle = {
                   display: 'flex', alignItems: 'center', gap: '0.85rem',
                   padding: isMobile ? '0.8rem 1rem' : '0.95rem 1.2rem',
-                  background: 'rgba(255,255,255,0.03)',
-                  border: '1px solid rgba(255,255,255,0.07)',
+                  background: '#ffffff',
+                  border: '1px solid rgba(15,23,42,0.08)',
                   borderRadius: '14px', transition: 'all .3s',
                 }
                 return href ? (
@@ -200,7 +200,7 @@ export default function Contact() {
                     whileHover={isMobile ? {} : { x: 5 }}
                     style={{ ...sharedStyle, textDecoration: 'none' }}
                     onMouseEnter={e => { e.currentTarget.style.borderColor = `${color}40`; e.currentTarget.style.background = `${color}06`; e.currentTarget.style.boxShadow = `0 5px 20px ${color}15` }}
-                    onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,.07)'; e.currentTarget.style.background = 'rgba(255,255,255,.03)'; e.currentTarget.style.boxShadow = 'none' }}
+                    onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(15,23,42,0.08)'; e.currentTarget.style.background = '#ffffff'; e.currentTarget.style.boxShadow = 'none' }}
                   >{inner}</motion.a>
                 ) : (
                   <div key={label} style={sharedStyle}>{inner}</div>
@@ -217,26 +217,26 @@ export default function Contact() {
               <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '1rem' }}>
                 <input name="name" type="text" placeholder="Your Name" required
                   style={inputStyle(isMobile)}
-                  onFocus={e => { e.target.style.borderColor = '#00f5ff'; e.target.style.boxShadow = '0 0 20px rgba(0,245,255,.15)' }}
-                  onBlur={e => { e.target.style.borderColor = 'rgba(255,255,255,.08)'; e.target.style.boxShadow = 'none' }}
+                  onFocus={e => { e.target.style.borderColor = '#4f46e5'; e.target.style.boxShadow = '0 0 20px rgba(79,70,229,.15)' }}
+                  onBlur={e => { e.target.style.borderColor = 'rgba(15,23,42,0.1)'; e.target.style.boxShadow = 'none' }}
                 />
                 <input name="email" type="email" placeholder="Your Email" required
                   style={inputStyle(isMobile)}
-                  onFocus={e => { e.target.style.borderColor = '#00f5ff'; e.target.style.boxShadow = '0 0 20px rgba(0,245,255,.15)' }}
-                  onBlur={e => { e.target.style.borderColor = 'rgba(255,255,255,.08)'; e.target.style.boxShadow = 'none' }}
+                  onFocus={e => { e.target.style.borderColor = '#4f46e5'; e.target.style.boxShadow = '0 0 20px rgba(79,70,229,.15)' }}
+                  onBlur={e => { e.target.style.borderColor = 'rgba(15,23,42,0.1)'; e.target.style.boxShadow = 'none' }}
                 />
               </div>
 
               <input name="subject" type="text" placeholder="Subject"
                 style={inputStyle(isMobile)}
-                onFocus={e => { e.target.style.borderColor = '#00f5ff'; e.target.style.boxShadow = '0 0 20px rgba(0,245,255,.15)' }}
-                onBlur={e => { e.target.style.borderColor = 'rgba(255,255,255,.08)'; e.target.style.boxShadow = 'none' }}
+                onFocus={e => { e.target.style.borderColor = '#4f46e5'; e.target.style.boxShadow = '0 0 20px rgba(79,70,229,.15)' }}
+                onBlur={e => { e.target.style.borderColor = 'rgba(15,23,42,0.1)'; e.target.style.boxShadow = 'none' }}
               />
 
               <textarea name="message" placeholder="Your Message" required rows={isMobile ? 4 : 5}
                 style={{ ...inputStyle(isMobile), resize: 'none' }}
-                onFocus={e => { e.target.style.borderColor = '#00f5ff'; e.target.style.boxShadow = '0 0 20px rgba(0,245,255,.15)' }}
-                onBlur={e => { e.target.style.borderColor = 'rgba(255,255,255,.08)'; e.target.style.boxShadow = 'none' }}
+                onFocus={e => { e.target.style.borderColor = '#4f46e5'; e.target.style.boxShadow = '0 0 20px rgba(79,70,229,.15)' }}
+                onBlur={e => { e.target.style.borderColor = 'rgba(15,23,42,0.1)'; e.target.style.boxShadow = 'none' }}
               />
 
               <motion.button
@@ -249,10 +249,10 @@ export default function Contact() {
                   background:
                     status === 'success' ? 'linear-gradient(135deg,#22c55e,#16a34a)' :
                     status === 'error'   ? 'linear-gradient(135deg,#ef4444,#b91c1c)' :
-                    status === 'loading' ? 'rgba(0,245,255,0.15)' :
-                    'linear-gradient(135deg,#00f5ff,#7c3aed)',
-                  color: status === 'loading' ? '#00f5ff' : '#0a0a0f',
-                  border: status === 'loading' ? '1px solid rgba(0,245,255,0.3)' : 'none',
+                    status === 'loading' ? 'rgba(79,70,229,0.15)' :
+                    'linear-gradient(135deg,#4f46e5,#7c3aed)',
+                  color: status === 'loading' ? '#4f46e5' : '#ffffff',
+                  border: status === 'loading' ? '1px solid rgba(79,70,229,0.3)' : 'none',
                   borderRadius: '12px', fontWeight: 700,
                   fontSize: isMobile ? '0.88rem' : '0.95rem',
                   cursor: status === 'loading' ? 'not-allowed' : 'pointer',
@@ -260,7 +260,7 @@ export default function Contact() {
                   boxShadow:
                     status === 'success' ? '0 10px 30px rgba(34,197,94,.3)' :
                     status === 'error'   ? '0 10px 30px rgba(239,68,68,.3)' :
-                    '0 10px 30px rgba(0,245,255,.2)',
+                    '0 10px 30px rgba(79,70,229,.2)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
                 }}
               >

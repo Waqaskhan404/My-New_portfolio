@@ -13,7 +13,7 @@ const jobs = [
     location: 'Islamabad, Pakistan',
     desc: 'Worked on the Envio By Vista project — an enterprise logistics platform. Built and maintained operational modules for managing orders, contractors, trucks, drivers, and invoices. Designed responsive, modern UIs ensuring full cross-browser and cross-device compatibility.',
     tags: ['Next.js','React.js','Material UI','Redux','Redux Form','Chart.js'],
-    color: '#00f5ff',
+    color: '#4f46e5',
   },
   {
     role: 'Front End Developer',
@@ -72,7 +72,7 @@ export default function Experience() {
             left: isMobile ? '7px' : '11px',
             top: 0, bottom: 0,
             width: '2px',
-            background: 'linear-gradient(180deg, #00f5ff, #7c3aed, rgba(255,107,107,0.5), transparent)',
+            background: 'linear-gradient(180deg, #4f46e5, #7c3aed, rgba(255,107,107,0.5), transparent)',
             scaleY: lineScaleY,
             originY: 0,
           }} />
@@ -114,21 +114,22 @@ export default function Experience() {
                 whileHover={isMobile ? {} : { x: 8, scale: 1.01 }}
                 transition={{ duration: 0.25 }}
                 style={{
-                  background: 'rgba(10,10,20,0.7)',
-                  border: '1px solid rgba(255,255,255,0.07)',
+                  background: '#ffffff',
+                  border: '1px solid rgba(15,23,42,0.08)',
                   borderLeft: `3px solid ${color}`,
                   borderRadius: '0 18px 18px 0',
                   overflow: 'hidden',
                   transition: 'box-shadow 0.4s ease, background 0.4s ease',
                   position: 'relative',
+                  boxShadow: '0 1px 2px rgba(16,24,40,0.05)',
                 }}
                 onMouseEnter={e => {
-                  e.currentTarget.style.boxShadow = `0 20px 50px rgba(0,0,0,0.4), 0 0 30px ${color}18, -3px 0 20px ${color}30`
-                  e.currentTarget.style.background = 'rgba(10,10,20,0.9)'
+                  e.currentTarget.style.boxShadow = `0 18px 44px rgba(16,24,40,0.12), -3px 0 18px ${color}18`
+                  e.currentTarget.style.background = '#ffffff'
                 }}
                 onMouseLeave={e => {
-                  e.currentTarget.style.boxShadow = 'none'
-                  e.currentTarget.style.background = 'rgba(10,10,20,0.7)'
+                  e.currentTarget.style.boxShadow = '0 1px 2px rgba(16,24,40,0.05)'
+                  e.currentTarget.style.background = '#ffffff'
                 }}
               >
                 <div style={{ position:'absolute', left:0, top:0, bottom:0, width:'120px', background:`linear-gradient(90deg, ${color}07, transparent)`, pointerEvents:'none' }} />
@@ -136,7 +137,7 @@ export default function Experience() {
                 {/* Card header */}
                 <div style={{
                   padding: isMobile ? '1.2rem 1.2rem 1rem' : '1.6rem 1.8rem 1.2rem',
-                  borderBottom: '1px solid rgba(255,255,255,0.05)',
+                  borderBottom: '1px solid rgba(15,23,42,0.07)',
                   display: 'flex', gap: '1rem', alignItems: 'flex-start',
                 }}>
                   <motion.div
@@ -159,21 +160,21 @@ export default function Experience() {
                     }}>{abbr}</motion.div>
 
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontFamily:'var(--font-orbitron,sans-serif)', fontSize: isMobile?'0.8rem':'0.95rem', fontWeight:700, color:'#fff', marginBottom:'0.25rem', lineHeight:1.3 }}>{role}</div>
+                    <div style={{ fontFamily:'var(--font-orbitron,sans-serif)', fontSize: isMobile?'0.8rem':'0.95rem', fontWeight:700, color:'#0f172a', marginBottom:'0.25rem', lineHeight:1.3 }}>{role}</div>
                     <div style={{ fontFamily:'var(--font-fira,monospace)', fontSize:'0.72rem', color:`${color}cc`, marginBottom:'0.4rem' }}>// {roleDetail}</div>
                     <div style={{ display:'flex', flexWrap:'wrap', alignItems:'center', gap:'0.4rem 0.6rem' }}>
                       <span style={{ color, fontSize: isMobile?'0.78rem':'0.85rem', fontWeight:600 }}>{company}</span>
-                      <span style={{ fontFamily:'var(--font-fira,monospace)', fontSize:'0.68rem', color:'#8892a4', background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.1)', padding:'0.12rem 0.55rem', borderRadius:'20px', whiteSpace:'nowrap' }}>{period}</span>
+                      <span style={{ fontFamily:'var(--font-fira,monospace)', fontSize:'0.68rem', color:'#475569', background:'rgba(15,23,42,0.04)', border:'1px solid rgba(15,23,42,0.1)', padding:'0.12rem 0.55rem', borderRadius:'20px', whiteSpace:'nowrap' }}>{period}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Card body */}
                 <div style={{ padding: isMobile?'1rem 1.2rem 1.2rem':'1.2rem 1.8rem 1.6rem' }}>
-                  <div style={{ color:'#8892a4', fontSize:'0.74rem', marginBottom:'0.85rem', display:'flex', alignItems:'center', gap:'0.35rem' }}>
+                  <div style={{ color:'#475569', fontSize:'0.74rem', marginBottom:'0.85rem', display:'flex', alignItems:'center', gap:'0.35rem' }}>
                     <span>📍</span>{location}
                   </div>
-                  <p style={{ color:'#9aa5b4', lineHeight:1.85, fontSize: isMobile?'0.84rem':'0.93rem', marginBottom:'1.1rem' }}>{desc}</p>
+                  <p style={{ color:'#475569', lineHeight:1.85, fontSize: isMobile?'0.84rem':'0.93rem', marginBottom:'1.1rem' }}>{desc}</p>
                   <div style={{ display:'flex', flexWrap:'wrap', gap:'0.4rem' }}>
                     {tags.map(t => <span key={t} className={purple?'tag-p':'tag'}>{t}</span>)}
                   </div>
