@@ -79,17 +79,23 @@ function IntroAvatar({ isMobile }) {
   const [typed, setTyped]     = useState('')
   const typeRef = useRef(null)
   const utterRef = useRef(null)
+  const hideRef = useRef(null)
+  const capRef = useRef(null)
 
   // Cleanup on unmount: stop any speech + timers
   useEffect(() => {
     return () => {
       clearInterval(typeRef.current)
+      clearTimeout(hideRef.current)
+      clearTimeout(capRef.current)
       if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel()
     }
   }, [])
 
   const stop = () => {
     clearInterval(typeRef.current)
+    clearTimeout(hideRef.current)
+    clearTimeout(capRef.current)
     if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel()
     setActive(false)
     setTyped('')
@@ -103,11 +109,24 @@ function IntroAvatar({ isMobile }) {
     // Type the intro out, char by char
     let i = 0
     clearInterval(typeRef.current)
+    clearTimeout(hideRef.current)
+    clearTimeout(capRef.current)
     typeRef.current = setInterval(() => {
       i += 1
       setTyped(INTRO.slice(0, i))
-      if (i >= INTRO.length) clearInterval(typeRef.current)
+      if (i >= INTRO.length) {
+        clearInterval(typeRef.current)
+        // If speech isn't carrying the ending (unsupported/blocked/silent),
+        // auto-hide after a short readable pause once typing is done.
+        hideRef.current = setTimeout(() => {
+          const s = typeof window !== 'undefined' ? window.speechSynthesis : null
+          if (!s || !s.speaking) stop()
+        }, 2600)
+      }
     }, 28)
+
+    // Hard safety cap: never let the bubble linger indefinitely
+    capRef.current = setTimeout(stop, 30000)
 
     // Speak it aloud with the best available male voice (best-effort)
     speak(INTRO)
@@ -127,7 +146,15 @@ function IntroAvatar({ isMobile }) {
         u.rate = 0.97    // natural, unhurried pace
         u.pitch = 0.95   // warm masculine tone
         u.volume = 1
-        u.onend = () => { utterRef.current = null }
+        // Introduction complete → hide the bubble.
+        // Guard against instant onend (no real voice installed): only treat it
+        // as "complete" if speech actually ran; otherwise the typing fallback hides it.
+        const started = Date.now()
+        u.onend = () => {
+          utterRef.current = null
+          if (Date.now() - started > 3000) stop()
+        }
+        u.onerror = () => { utterRef.current = null }
         utterRef.current = u
         synth.speak(u)
       }
